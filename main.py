@@ -1,5 +1,6 @@
 import random, time
 import tabulate
+sys.setrecursionlimit(1000000)
 
 def ssort(L):
     for i in range(len(L)):
@@ -41,7 +42,7 @@ def time_search(sort_fn, mylist):
     return (time.time() - start) * 1000
     ###
 
-def compare_sort(sizes=[100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]):
+def compare_sort(sizes=[100, 200, 500, 1000, 2000, 3000, 4000, 5000, 7500, 10000], shuffle=True):
     """
     Compare the running time of different sorting algorithms.
 
@@ -76,16 +77,15 @@ def compare_sort(sizes=[100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 10
 def print_results(results):
     """ change as needed for comparisons """
     print(tabulate.tabulate(results,
-                            headers=['n', 'qsort-fixed-pivot', 'qsort-random-pivot'],
+                            headers=['n', 'qsort-fixed-pivot', 'qsort-random-pivot', 'ssort', 'timsort'],
                             floatfmt=".3f",
                             tablefmt="github"))
 
 def test_print():
-    print_results(compare_sort())
+    print("Random permutations:")
+    print_results(compare_sort(shuffle=True))
+    print("\nAlready-sorted lists:")
+    print_results(compare_sort(shuffle=False))
 
 random.seed()
 test_print()
-
-if __name__ == "__main__":
-    random.seed()
-    test_print()
